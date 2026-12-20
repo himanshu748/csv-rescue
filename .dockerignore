@@ -1,0 +1,6 @@
+.venv
+.test-browsers
+__pycache__
+.git
+.env*
+local-mobile-demo.png

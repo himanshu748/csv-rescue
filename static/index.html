@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#102d2b">
+<title>CSV Rescue — clean your export, not your records</title>
+<link href="/app.css" rel="stylesheet">
+<script src="/app.js" defer></script>
+</head>
+<body>
+<header>
+  <nav aria-label="Project">
+    <a class="brand" href="/"><span class="mark" aria-hidden="true">✦</span> CSV Rescue</a>
+    <span class="badge">Merry Shipmas · Fetch.ai ACP</span>
+  </nav>
+  <section class="hero">
+    <div class="overline"><span></span> EVENT OPS TOOLKIT / 01</div>
+    <h1>Clean the export.<br>Keep the exceptions.</h1>
+    <p>Turn a messy event signup sheet into an import-ready CSV and a separate queue for everything that still needs a person.</p>
+  </section>
+</header>
+<main>
+  <div class="panel intake">
+    <div class="choose">
+      <div class="label">01 / BRING A SHEET</div>
+      <h2>Find out what will break.</h2>
+      <p id="intake-copy">Try a made-up workshop export with duplicates, missing emails, and a row that doesn’t fit its header.</p>
+      <div class="actions"><button type="button" id="sample">Run sample <span aria-hidden="true">→</span></button><label class="upload" id="upload" hidden>Open local CSV<input type="file" id="file" accept=".csv,text/csv"></label></div>
+    </div>
+    <aside>
+      <div class="label">02 / RETURN TWO FILES</div>
+      <dl><div><dt>Ready to import</dt><dd>Trimmed fields, valid shape, exact duplicates removed.</dd></div><div><dt>Needs a decision</dt><dd>Uncertain rows are kept, with their original values.</dd></div></dl>
+    </aside>
+  </div>
+  <p id="status" role="status" aria-live="polite"></p>
+  <section id="report" class="panel report" hidden aria-labelledby="report-title">
+    <div class="report-head">
+      <div><div class="label">03 / RUN REPORT</div><h2 id="report-title" tabindex="-1">Export checked.</h2></div>
+      <span id="runtime" class="badge"></span>
+    </div>
+    <dl class="counts" id="counts"></dl>
+    <div class="result-actions">
+      <button id="download-clean" type="button">Download clean CSV <span aria-hidden="true">↓</span></button>
+      <button id="download-review" class="secondary" type="button">Download review queue <span aria-hidden="true">↓</span></button>
+    </div>
+    <div id="issues-note"></div>
+    <div class="scroll" role="region" aria-label="Row-by-row issues" tabindex="0"><table><caption>Issue ledger</caption><thead><tr><th scope="col">Line</th><th scope="col">Flag</th><th scope="col">Action</th></tr></thead><tbody id="issues"></tbody></table></div>
+  </section>
+</main>
+<footer><span>CSV Rescue</span><span>Browser companion · The chat workflow uses Fetch.ai Agent Chat Protocol</span></footer>
+</body>
+</html>
