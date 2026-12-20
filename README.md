@@ -42,8 +42,9 @@ content. In particular, CSV text is never passed to a shell.
    a mocked protocol test nor a browser screenshot substitutes for the in-chat
    round trip.
 
-**Agent address:** not yet recorded here. Do not invent a hosted or submitted
-status; add the observed address and links once verified.
+**Agent address:** `agent1qtph6v5pf2gfe68xt2x6vtetu3y0e6u0rwlreljzcuzl5anm790u7e68xzy`
+
+**Agentverse status:** Hosted and running. A real [Agentverse Playground run](https://agentverse.ai/agents/details/agent1qtph6v5pf2gfe68xt2x6vtetu3y0e6u0rwlreljzcuzl5anm790u7e68xzy/playground/profile) of `repair sample` returned 8 input rows, 4 ready, 3 for review, and 1 duplicate. The owner dashboard link may require sign-in. Public ASI:One discovery and invocation are not yet verified.
 
 ## Local browser companion
 
