@@ -26,7 +26,12 @@
       <div class="label">01 / BRING A SHEET</div>
       <h2>Find out what will break.</h2>
       <p id="intake-copy">Try a made-up workshop export with duplicates, missing emails, and a row that doesn’t fit its header.</p>
-      <div class="actions"><button type="button" id="sample">Run sample <span aria-hidden="true">→</span></button><label class="upload" id="upload" hidden>Open local CSV<input type="file" id="file" accept=".csv,text/csv"></label></div>
+      <div class="actions"><button type="button" id="sample">Preview sample results <span aria-hidden="true">→</span></button><label class="upload" id="upload" hidden>Open CSV on this device<input type="file" id="file" accept=".csv,text/csv"></label></div>
+      <div id="privacy" class="privacy" aria-label="Where your data goes">
+        <strong>Public preview: sample only.</strong>
+        <p id="privacy-mode">This hosted demo cannot accept personal files. No account or upload is needed to preview the synthetic sample.</p>
+        <p><a href="https://asi1.ai/ai/agent1qtph6v5pf2gfe68xt2x6vtetu3y0e6u0rwlreljzcuzl5anm790u7e68xzy" target="_blank" rel="noopener noreferrer">Open CSV Rescue in ASI:One (new tab)</a>. Send only synthetic examples, not attendee lists.</p>
+      </div>
     </div>
     <aside>
       <div class="label">02 / RETURN TWO FILES</div>
@@ -40,9 +45,20 @@
       <span id="runtime" class="badge"></span>
     </div>
     <dl class="counts" id="counts"></dl>
+    <div class="preview" aria-labelledby="preview-title">
+      <h3 id="preview-title">Preview without downloading</h3>
+      <div class="preview-grid">
+        <section id="preview-source-panel" hidden><h4>Original synthetic sample</h4><pre id="preview-source" tabindex="0"></pre></section>
+        <section><h4>Ready to import</h4><pre id="preview-clean" tabindex="0"></pre></section>
+        <section class="review-preview"><h4>Needs human review</h4>
+          <p id="preview-review-message"></p>
+          <table id="preview-review-table" aria-label="Review queue preview"><thead><tr><th scope="col">Line</th><th scope="col">Reason</th><th scope="col">Original row</th></tr></thead><tbody id="preview-review"></tbody></table>
+        </section>
+      </div>
+    </div>
     <div class="result-actions">
-      <button id="download-clean" type="button">Download clean CSV <span aria-hidden="true">↓</span></button>
-      <button id="download-review" class="secondary" type="button">Download review queue <span aria-hidden="true">↓</span></button>
+      <button id="download-clean" type="button">Download ready-to-import CSV <span aria-hidden="true">↓</span></button>
+      <button id="download-review" class="secondary" type="button">Download needs-review CSV <span aria-hidden="true">↓</span></button>
     </div>
     <div id="issues-note"></div>
     <div class="scroll" role="region" aria-label="Row-by-row issues" tabindex="0"><table><caption>Issue ledger</caption><thead><tr><th scope="col">Line</th><th scope="col">Flag</th><th scope="col">Action</th></tr></thead><tbody id="issues"></tbody></table></div>

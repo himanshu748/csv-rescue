@@ -9,6 +9,11 @@ function message(text, error = false) {
   status.classList.toggle("error", error);
 }
 
+function previewText(value) {
+  const cap = 1800;
+  return value.length > cap ? value.slice(0, cap) + "\n… Preview shortened. Download the full CSV below." : value;
+}
+
 function render(result) {
   current = result.report;
   const counters = [["Input rows", "input"], ["Ready to import", "ready"], ["Needs review", "review"], ["Duplicates removed", "duplicates"]];
@@ -29,6 +34,22 @@ function render(result) {
   const omitted = current.counts.issues - rows.length;
   byId("issues-note").textContent = omitted > 0 ? omitted + " additional issues not shown." : "";
   byId("runtime").textContent = "Deterministic check";
+  byId("preview-source-panel").hidden = typeof result.sourceCsv !== "string";
+  byId("preview-source").textContent = typeof result.sourceCsv === "string" ? previewText(result.sourceCsv) : "";
+  byId("preview-clean").textContent = previewText(current.cleanCsv);
+  const previewReview = byId("preview-review");
+  const reviewRows = result.reviewRows.map(([line, reason, raw]) => {
+    const tr = document.createElement("tr");
+    const values = JSON.parse(raw).map((value) => value === "" ? "[blank]" : value).join(" · ");
+    [line, reason, previewText(values)].forEach((value) => {
+      const td = document.createElement("td"); td.textContent = value; tr.append(td);
+    });
+    return tr;
+  });
+  previewReview.replaceChildren(...reviewRows);
+  byId("preview-review-table").hidden = !reviewRows.length;
+  byId("preview-review-message").textContent = !reviewRows.length ? "No rows need review." :
+    current.counts.review > reviewRows.length ? "Showing the first " + reviewRows.length + " rows. Download the full queue below." : "";
   review.hidden = !current.counts.review;
   panel.hidden = false;
   byId("report-title").focus({preventScroll:true});
@@ -73,6 +94,7 @@ review.addEventListener("click", () => save("reviewCsv", "csv-rescue-review.csv"
 fetch("/api/status").then(r => r.json()).then(({uploadEnabled}) => {
   byId("upload").hidden = !uploadEnabled;
   if (uploadEnabled) {
-    byId("intake-copy").textContent += " Or open a UTF-8 CSV on this local server (128 KB maximum).";
+    byId("privacy").querySelector("strong").textContent = "Local mode: files stay on this device.";
+    byId("privacy-mode").textContent = "The browser sends your selected UTF-8 file (up to 128 KB) only to the local Python server on this device. The app does not log or save it.";
   }
 }).catch(() => {});

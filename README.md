@@ -8,6 +8,21 @@ Ask it to audit an example, see which rows would fail, then get a clean import a
 a separate review queue. It does the work in chat: no spreadsheet template, setup
 wizard, browser extension, or LLM guessing at bad rows.
 
+## See a result before sharing data
+
+[**Preview a synthetic export and both results →**](examples/sample-preview.md)
+
+No upload, installation or sign-in is needed for the preview. It shows the
+original workshop CSV, the import-ready output, and the separate review queue.
+
+- **Hosted demo:** runs a built-in synthetic sample. It cannot accept your files.
+- **Own CSV:** run the companion on your machine at `127.0.0.1`. The browser
+  sends the selected file only to that local Python process, not to Fetch.ai
+  or a remote server. The app does not log or persist it. Downloaded outputs
+  are saved by your browser in the usual way.
+- **Agentverse / ASI:One:** text you send is shared with the chat provider.
+  Use synthetic or non-sensitive examples only.
+
 ## Try it in chat
 
 - **Audit sample** checks a built-in, made-up workshop export.
@@ -44,7 +59,7 @@ content. In particular, CSV text is never passed to a shell.
 
 **Agent address:** `agent1qtph6v5pf2gfe68xt2x6vtetu3y0e6u0rwlreljzcuzl5anm790u7e68xzy`
 
-**Agentverse status:** Hosted and running. A real [Agentverse Playground run](https://agentverse.ai/agents/details/agent1qtph6v5pf2gfe68xt2x6vtetu3y0e6u0rwlreljzcuzl5anm790u7e68xzy/playground/profile) of `repair sample` returned 8 input rows, 4 ready, 3 for review, and 1 duplicate. The owner dashboard link may require sign-in. Public ASI:One discovery and invocation are not yet verified.
+**Agentverse status:** Hosted and running. A real [Agentverse Playground run](https://agentverse.ai/agents/details/agent1qtph6v5pf2gfe68xt2x6vtetu3y0e6u0rwlreljzcuzl5anm790u7e68xzy/playground/profile) of `repair sample` returned 8 input rows, 4 ready, 3 for review, and 1 duplicate. The owner dashboard link may require sign-in. [Open the live CSV Rescue agent in ASI:One](https://asi1.ai/ai/agent1qtph6v5pf2gfe68xt2x6vtetu3y0e6u0rwlreljzcuzl5anm790u7e68xzy) in a new tab and send `repair sample`. ASI:One may reject the event site’s embedded frame; the direct link avoids that frame.
 
 ## Local browser companion
 
@@ -56,7 +71,8 @@ python app.py
 python -m unittest test_rescue -v
 ```
 
-Run **Run sample** to see the counters, issue ledger and two downloads. A private
+Select **Preview sample results** to see the input and both outputs inline,
+plus the issue ledger and downloads. A private
 loopback server also accepts UTF-8 files up to 128 KB, 2,000 rows and 40 columns.
 Public bindings disable file uploads by default (`--public-demo` also does this
 on loopback). The browser companion is deliberately separate from the ACP

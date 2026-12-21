@@ -1,0 +1,4 @@
+_line,_reason,_original_row_json
+5,Missing email,"[""June Park"", """", ""General"", ""Needs a follow-up""]"
+6,Malformed email,"[""Lea Ortiz"", ""lea.example.com"", ""VIP"", ""Check address""]"
+8,Wrong column count,"[""Sam Lee"", ""sam@example.com"", ""General""]"

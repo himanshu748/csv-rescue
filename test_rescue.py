@@ -21,6 +21,11 @@ class RescueTests(unittest.TestCase):
         self.assertEqual(clean[3][-1], "'=1+1")
         self.assertEqual([r[1] for r in review[1:]], ["Missing email", "Malformed email", "Wrong column count"])
 
+    def test_checked_in_example_outputs_match_actual_worker(self):
+        result = rescue(Path("static/sample.csv").read_bytes())
+        self.assertEqual(Path("examples/ready-to-import.csv").read_bytes(), result["cleanCsv"].encode())
+        self.assertEqual(Path("examples/needs-review.csv").read_bytes(), result["reviewCsv"].encode())
+
     def test_header_collisions_and_excel_literals(self):
         result = rescue(b"A,a,A_2,,+oops\n\t@demo,-4,+5, =2 , -oops")
         clean = rows(result["cleanCsv"])

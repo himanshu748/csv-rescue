@@ -1,5 +1,8 @@
 """Optional browser companion; the primary workflow runs inside ASI:One."""
 import argparse
+import csv
+import io
+from itertools import islice
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import json
 import os
@@ -74,8 +77,15 @@ class Handler(BaseHTTPRequestHandler):
             return self.send_json(403, {"error": "The public preview only processes the built-in synthetic sample."})
         try:
             start = time.monotonic()
-            report = rescue(SAMPLE if path == "/api/sample" else self.read_csv())
-            return self.send_json(200, {"report": report, "elapsedMs": round((time.monotonic() - start) * 1000)})
+            is_sample = path == "/api/sample"
+            report = rescue(SAMPLE if is_sample else self.read_csv())
+            review_rows = csv.reader(io.StringIO(report["reviewCsv"], newline=""))
+            next(review_rows)
+            payload = {"report": report, "reviewRows": list(islice(review_rows, 8)),
+                       "elapsedMs": round((time.monotonic() - start) * 1000)}
+            if is_sample:
+                payload["sourceCsv"] = SAMPLE.decode("utf-8")
+            return self.send_json(200, payload)
         except CsvError as err:
             return self.send_json(400, {"error": str(err)})
         except (BrokenPipeError, ConnectionResetError):
